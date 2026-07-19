@@ -1,8 +1,9 @@
 {
   "expo": {
-    "name": "aac-companion",
+    "name": "AAC Companion",
     "slug": "aac-companion",
     "version": "1.0.0",
+    "scheme": "aaccompanion",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -20,6 +21,18 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-status-bar",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Let parents choose a photo to use as a communication symbol.",
+          "cameraPermission": "Let parents take a photo to use as a communication symbol."
+        }
+      ]
+    ]
   }
 }
