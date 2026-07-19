@@ -33,6 +33,13 @@
           "cameraPermission": "Let parents take a photo to use as a communication symbol."
         }
       ]
-    ]
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "8e30cc29-e60e-49a8-9584-a5b99cd60cb6"
+      }
+    },
+    "owner": "laverdadactualizada1960s-team"
   }
 }
