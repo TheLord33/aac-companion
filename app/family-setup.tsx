@@ -1,13 +1,16 @@
 import { Redirect } from 'expo-router';
+import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, StyleSheet, Text, View } from 'react-native';
 import { FormField } from '../src/components/FormField';
 import { PrimaryButton } from '../src/components/PrimaryButton';
+import { seedIfEmpty } from '../src/data/seed';
 import { useAuth } from '../src/lib/AuthProvider';
 import { useFamily } from '../src/lib/FamilyProvider';
 import { colors, spacing } from '../src/theme/theme';
 
 export default function FamilySetup() {
+  const db = useSQLiteContext();
   const { session, signOut } = useAuth();
   const { familyId, createFamily, joinFamily } = useFamily();
   const [mode, setMode] = useState<'create' | 'join'>('create');
@@ -17,13 +20,19 @@ export default function FamilySetup() {
   const [loading, setLoading] = useState(false);
 
   if (!session) return <Redirect href="/sign-in" />;
-  if (familyId) return <Redirect href="/board" />;
+  if (familyId) return <Redirect href="/" />;
 
   async function handleSubmit() {
     setError(null);
     setLoading(true);
     const result =
       mode === 'create' ? await createFamily(familyName) : await joinFamily(inviteCode);
+    if (!result.error && mode === 'create') {
+      // Only a brand-new family gets the starter board - a device joining an
+      // existing family relies on the first sync pull to populate its local
+      // board from the real family data instead.
+      await seedIfEmpty(db);
+    }
     setLoading(false);
     if (result.error) setError(result.error);
   }
