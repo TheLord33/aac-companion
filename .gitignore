@@ -38,6 +38,9 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
+# Supabase CLI local link state
+supabase/.temp
+
 # generated native folders
 /ios
 /android
