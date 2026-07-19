@@ -1,8 +1,8 @@
-import * as Clipboard from 'expo-clipboard';
 import * as Speech from 'expo-speech';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { InviteCodeCard } from '../src/components/InviteCodeCard';
 import { PrimaryButton } from '../src/components/PrimaryButton';
 import { useAuth } from '../src/lib/AuthProvider';
 import { useFamily } from '../src/lib/FamilyProvider';
@@ -68,11 +68,6 @@ export default function Settings() {
     Speech.speak('This is what I sound like.', { voice: identifier ?? undefined, rate });
   }
 
-  async function handleCopyInviteCode() {
-    if (!inviteCode) return;
-    await Clipboard.setStringAsync(inviteCode);
-  }
-
   function handleDeleteAccount() {
     Alert.alert(
       'Delete account?',
@@ -101,13 +96,7 @@ export default function Settings() {
       <Text style={styles.title}>Settings</Text>
 
       <Section title="Family">
-        <Text style={styles.rowText}>{familyName ?? '—'}</Text>
-        {inviteCode ? (
-          <Pressable style={styles.inviteRow} onPress={handleCopyInviteCode}>
-            <Text style={styles.inviteCode}>{inviteCode}</Text>
-            <Text style={styles.inviteHint}>Tap to copy · share with the other parent</Text>
-          </Pressable>
-        ) : null}
+        <InviteCodeCard familyName={familyName} inviteCode={inviteCode} />
       </Section>
 
       <Section title="Sync">
@@ -160,6 +149,10 @@ export default function Settings() {
             </Text>
           </Pressable>
         ))}
+      </Section>
+
+      <Section title="Help">
+        <PrimaryButton label="Show tutorial again" variant="secondary" onPress={() => router.push('/onboarding')} />
       </Section>
 
       <Section title="Account">
@@ -215,9 +208,6 @@ const styles = StyleSheet.create({
   sectionTitle: { fontSize: 13, fontWeight: '700', color: colors.textMuted, textTransform: 'uppercase' },
   rowText: { fontSize: 16, color: colors.text },
   mutedText: { fontSize: 13, color: colors.textMuted },
-  inviteRow: { backgroundColor: colors.background, borderRadius: radii.sm, padding: spacing.sm },
-  inviteCode: { fontSize: 22, fontWeight: '800', letterSpacing: 4, color: colors.primary },
-  inviteHint: { fontSize: 12, color: colors.textMuted, marginTop: 2 },
   optionRow: { flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap' },
   chip: { paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: radii.lg },
   chipText: { fontWeight: '700', color: colors.text },

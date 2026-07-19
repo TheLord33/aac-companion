@@ -25,6 +25,7 @@ export default function RootLayout() {
               <Stack screenOptions={{ headerShown: false }}>
                 <Stack.Screen name="symbol-editor" options={{ presentation: 'modal' }} />
                 <Stack.Screen name="category-editor" options={{ presentation: 'modal' }} />
+                <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
               </Stack>
             </FamilyProvider>
           </AuthProvider>
